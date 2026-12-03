@@ -338,6 +338,15 @@
    "time_utc": "21:35",
    "ref": "publer job 6b108f0953b83f2a1ca66ccd",
    "scheduled_at": "2026-12-09T16:00:00Z"
+  },
+  {
+   "unit": "short:mishary:2:8-9",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-03",
+   "time_utc": "18:23",
+   "ref": "publer job 6b11b39591504d52f617c271 (media 6b11b38ba8147a7e977eac78)",
+   "scheduled_at": "2026-12-10T16:00:00Z"
   }
  ],
  "failures": [
