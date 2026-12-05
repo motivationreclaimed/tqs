@@ -347,6 +347,15 @@
    "time_utc": "18:23",
    "ref": "publer job 6b11b39591504d52f617c271 (media 6b11b38ba8147a7e977eac78)",
    "scheduled_at": "2026-12-10T16:00:00Z"
+  },
+  {
+   "unit": "short:abdulbasit_mujawwad:55:17-18",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-05",
+   "time_utc": "02:23",
+   "ref": "publer job 6b13759e8f65863b4f39c53e (media 6b13759712c8bca7df593686; IG+TikTok+YT)",
+   "scheduled_at": "2026-12-11T16:00:00Z"
   }
  ],
  "failures": [
