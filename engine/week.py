@@ -63,7 +63,10 @@ def render(week, ids):
             out = f"{ROOT}/out_week{week}/{v['id']}_{shape}.mp4"
             if os.path.exists(out):
                 continue
-            r = make_video(shape, v["entries"], out, rng, v["thumb"], v["page_titles"], crf=23 if v["kind"] == "long" else 21)
+            r = make_video(shape, v["entries"], out, rng, v["thumb"], v["page_titles"],
+                           crf=23 if v["kind"] == "long" else 21, avoid_clips=st.setdefault("clips_used", {}))
+            for n, c in zip(v["entries"], r["clips"]):  # remember backgrounds so a repeat gets a new one
+                st["clips_used"].setdefault(str(n), []).append(c)
             v.setdefault("files", {})[shape] = out; v["T"] = r["T"]; v["starts"] = r["starts"]
             if v["kind"] == "long":
                 v.update(meta_long(v["title"], v["cat"], [info(n) for n in v["entries"]], r["starts"], r["T"]))

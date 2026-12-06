@@ -74,24 +74,60 @@ def numbered(names):
 
 
 # ---------- picking ----------
-def pick_short(st, rng, E, avoid=(), avoid_cats=()):
-    pool = [e for e in E if 8 <= e["d"] <= 27 and e["n"] not in EXCLUDE_SHORT and e["n"] not in st["used_short"]
+# Owner rule (6 Dec): when every dua has been used, START AGAIN FROM DUA 1 in book order,
+# with a different background clip than last time (see week.py / video2.avoid_clips).
+def blocked_entries(st):
+    """Duas dropped for source-text errors are never picked again (in any cycle)."""
+    out = set()
+    for v in st["videos"]:
+        why = v.get("dropped", "")
+        if not why.startswith("accuracy"):
+            continue
+        m = re.findall(r"entr(?:y|ies) ([\d, ]+)", why)
+        if m:
+            out |= {int(x) for x in re.findall(r"\d+", " ".join(m))}
+        elif len(v["entries"]) == 1:
+            out.add(v["entries"][0])
+    return out
+
+
+def _choose(st, rng, pool):
+    """Cycle 1: random. Cycle 2+: book order, starting from dua 1."""
+    if st.get("cycle", 1) >= 2:
+        return min(pool, key=lambda e: e["n"])
+    return rng.choice(pool)
+
+
+def _new_cycle(st):
+    st["cycle"] = st.get("cycle", 1) + 1
+    st["used_short"], st["used_mid"] = [], []
+
+
+def pick_short(st, rng, E, avoid=(), avoid_cats=(), _tries=0):
+    bad = blocked_entries(st)
+    pool = [e for e in E if 8 <= e["d"] <= 27 and e["n"] not in EXCLUDE_SHORT and e["n"] not in bad
+            and e["n"] not in st["used_short"] and e["n"] not in st["used_mid"]
             and e["n"] not in avoid and e["cat"] not in avoid_cats]
     if not pool:
-        st["used_short"] = []; return pick_short(st, rng, E, avoid)
-    e = rng.choice(pool); st["used_short"].append(e["n"]); return [e]
+        if _tries:
+            raise RuntimeError("no dua available for a Short")
+        _new_cycle(st); return pick_short(st, rng, E, avoid, (), 1)
+    e = _choose(st, rng, pool); st["used_short"].append(e["n"]); return [e]
 
 
-def pick_mid(st, rng, E, avoid=(), avoid_cats=()):
+def pick_mid(st, rng, E, avoid=(), avoid_cats=(), _tries=0):
     """Portrait videos are ONE dua only (owner's rule; merging only in the 16:9 long video).
     The evening slot takes a single, longer dua (28-90 s) when one is free, otherwise any single dua."""
-    base = [e for e in E if e["n"] not in st["used_mid"] and e["n"] not in EXCLUDE_SHORT and e["n"] not in avoid
-            and e["cat"] != "Sickness & Death" and e["d"] <= 90]
+    bad = blocked_entries(st)
+    base = [e for e in E if e["n"] not in st["used_mid"] and e["n"] not in st["used_short"] and e["n"] not in EXCLUDE_SHORT
+            and e["n"] not in bad and e["n"] not in avoid and e["cat"] != "Sickness & Death" and e["d"] <= 90]
     for pool in ([e for e in base if e["d"] >= 28 and e["cat"] not in avoid_cats], [e for e in base if e["d"] >= 28], base):
         if pool:
-            e = rng.choice(pool); st["used_mid"].append(e["n"]); return [e]
-    st["used_mid"] = []
-    return pick_mid(st, rng, E, avoid, avoid_cats)
+            e = _choose(st, rng, pool); st["used_mid"].append(e["n"]); return [e]
+    if _tries:
+        raise RuntimeError("no dua available for an evening video")
+    _new_cycle(st)
+    return pick_mid(st, rng, E, avoid, avoid_cats, 1)
 
 LONG_PLAN = [  # weekly long videos (~10 min), one category each, in order
     ("Duas Before Sleeping", "Sleep & Night", lambda e: e["name"] in ("Dua Before Sleeping", "Dua When Waking at Night", "Dua for Fear and Loneliness at Night")),

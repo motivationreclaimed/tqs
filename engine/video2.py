@@ -69,12 +69,16 @@ def make_part(fmt, n, out, clip, page_title, lead=1.0, tail=1.2, first_start=0.0
     return T
 
 
-def make_video(fmt, entries, out, rng, thumb_title, page_titles, crf=21):
-    """entries: list of entry numbers, page_titles: matching on-screen titles."""
+def make_video(fmt, entries, out, rng, thumb_title, page_titles, crf=21, avoid_clips=None):
+    """entries: list of entry numbers, page_titles: matching on-screen titles.
+    avoid_clips: {entry: [clip names used before]} so a re-used dua gets a different background."""
     work = out[:-4] + "_work"; os.makedirs(work, exist_ok=True)
-    clips = rng.sample(NATURE, min(len(entries), len(NATURE)))
-    while len(clips) < len(entries):
-        clips += rng.sample(NATURE, min(len(entries) - len(clips), len(NATURE)))
+    avoid_clips = avoid_clips or {}
+    clips = []
+    for n in entries:
+        used = set(avoid_clips.get(str(n), [])) | {os.path.basename(c) for c in clips}
+        fresh = [c for c in NATURE if os.path.basename(c) not in used]
+        clips.append(rng.choice(fresh or NATURE))
     part_files, starts, t = [], [], 0.0
     for k, (n, pt) in enumerate(zip(entries, page_titles)):
         pf = f"{work}/part_{k:03d}.mp4"
@@ -108,4 +112,5 @@ def make_video(fmt, entries, out, rng, thumb_title, page_titles, crf=21):
     _run(cmd)
     subprocess.run(["rm", "-rf", work])
     return dict(out=out, T=round(total, 1), starts=[round(s, 1) for s in starts],
+                clips=[os.path.basename(c) for c in clips],
                 sfx=[os.path.basename(s)[:-4] for s in sfx])

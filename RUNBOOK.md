@@ -22,7 +22,9 @@ So this run happens twice a week (owner: save credits) and tops the queue back u
    every title unique, and ALWAYS the line
    "If you notice any mistake or issue in this video, please contact us at tdh@reclaivo.com".
    Long videos list every dua with a timestamp in the description.
-6. When every dua has been used, reuse them in a new random order (the planner does this).
+6. When every dua has been used, START AGAIN FROM DUA 1 in book order (owner, 6 Dec). Each repeat gets a DIFFERENT
+   background clip from last time (state.json clips_used). Duas dropped for source-text errors stay excluded.
+   The planner does all of this automatically.
 
 ## Accounts (use ONLY these)
 - Zapier connector **ZapierTDH** (`mcp__ZapierTDH__*`). Never ZapierTQS or any other Zapier connector.
