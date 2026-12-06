@@ -32,6 +32,17 @@ So this run happens twice a week (owner: save credits) and tops the queue back u
 - First call `mcp__ZapierTDH__list_zapier_connections` (selected_api `App232404CLIAPI`) and confirm the title is
   `tdh@reclaivo.com`. If not: STOP, post nothing, report it.
 
+
+## Failed-post recovery (do this FIRST in every run, even if the queue is full)
+Publer sometimes fails a single platform for reasons on its own side (6 Dec 2026: YouTube failed with
+"Failed to open TCP connection to cdn.publer.com", Instagram and TikTok of the same post went out fine).
+1. List posts (code action `list_scheduled_posts`) and find every post with state `failed`.
+2. For each failed post: fetch it with the code action `get_post` (workspace_id, post_id) to get its exact
+   text and media id. Check that no `published` post with the same first line exists on that account.
+3. Re-post it with `create_post` to THAT account only: same text, same media id, state `published`
+   (publish now). One retry only; if it fails again, report it and do not loop.
+4. Mention every recovered post in the report.
+
 ## Daily top-up steps
 1. Setup (below, step 1 of the full steps).
 2. Count scheduled posts per account with the ZapierTDH code action `list_scheduled_posts`
