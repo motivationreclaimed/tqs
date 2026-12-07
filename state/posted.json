@@ -365,6 +365,15 @@
    "time_utc": "21:23",
    "ref": "job:6b15d23ae2e029e0b6da04b3",
    "scheduled_at": "2026-12-13T16:00:00Z"
+  },
+  {
+   "unit": "short:abdulbasit_mujawwad:55:19-20",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-07",
+   "time_utc": "18:22",
+   "ref": "job:6b16f94f88c2275682bb5b82",
+   "scheduled_at": "2026-12-14T16:00:00Z"
   }
  ],
  "failures": [
