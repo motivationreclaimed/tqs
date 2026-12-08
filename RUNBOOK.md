@@ -41,9 +41,15 @@ Publer sometimes fails a single platform for reasons on its own side (6 Dec 2026
 1. List posts (code action `list_scheduled_posts`) and find every post with state `failed`.
 2. For each failed post: fetch it with the code action `get_post` (workspace_id, post_id) to get its exact
    text and media id. Check that no `published` post with the same first line exists on that account.
+   The listing only shows a short preview, so fetch the full text with `get_post` for EVERY published post
+   on that account and compare first lines exactly. If a match exists, the post was already recovered:
+   do NOT repost, just delete the stale failed post (step 4).
 3. Re-post it with `create_post` to THAT account only: same text, same media id, state `published`
    (publish now). One retry only; if it fails again, report it and do not loop.
-4. Mention every recovered post in the report.
+4. After a successful repost (or when it was already live), DELETE the failed post with the code action
+   `delete_posts` (post_ids as a comma-separated string), so no later run can repost it again.
+   (8 Dec 2026: a stale failed post was reposted a second time and made a YouTube duplicate.)
+5. Mention every recovered post in the report.
 
 ## Daily top-up steps
 1. Setup (below, step 1 of the full steps).
