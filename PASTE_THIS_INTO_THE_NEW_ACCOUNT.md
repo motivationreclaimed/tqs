@@ -6,7 +6,7 @@
 
 Set up the fully automated Quran Shorts channel "The Quran Sounds", migrated from my old account. Do all of it yourself; only ask me what you truly cannot find out.
 
-1. Get the project: git clone https://github.com/motivationreclaimed/tqs (public; it holds the engine, verified audio and timings, background clips, fonts, Quran text and the posting log state/posted.json). Read START_HERE.md, NEW_ACCOUNT_TASK_PROMPT.md and RUNBOOK.md completely. START_HERE.md is the rulebook and wins over everything else. A full backup of everything (incl. my original uploads) is in my Google Drive as TQS_migration.zip if anything is missing.
+1. Get the project: git clone https://github.com/motivationreclaimed/tqs (public; it holds the engine, verified audio and timings, background clips, fonts, Quran text and the posting log state/posted.json). Read START_HERE.md, NEW_ACCOUNT_TASK_PROMPT.md and RUNBOOK.md completely. START_HERE.md is the rulebook and wins over everything else. This setup zip also contains the rulebook, code, timings, text, fonts and posting log; the audio files and background clips come from the GitHub repo.
 
 2. Posting is through Buffer, twice a day, every day (13:00 and 19:00 UK time), starting 15 Dec 2026 (my old account's Publer posts run until 14 Dec 16:00 UTC). Each Short goes to YouTube Shorts + Instagram + TikTok. A Short over 40 seconds never goes to YouTube.
    - Make sure you can post to Buffer (a Buffer connector, or ask me for a Buffer API key and keep it out of the repository, which is public).
