@@ -1,0 +1,80 @@
+{
+ "channel": "The Quran Sounds",
+ "contact_email": "tqs@reclaivo.com",
+ "one_short_max_seconds": 70,
+ "short_target_seconds": 30,
+ "first_long_date": "2026-11-15",
+ "long_every_days": 7,
+ "long_order": [
+  "shatri:67",
+  "sudais:55"
+ ],
+ "stream_priority": [
+  "mishary:67",
+  "abdulbasit_mujawwad:55",
+  "mishary:36",
+  "abdulbasit_mujawwad:93",
+  "mishary:55",
+  "abdulbasit_mujawwad:67",
+  "mishary:56",
+  "mishary:2"
+ ],
+ "publer": {
+  "workspace_id": "6af8e43b1740237b1ce2be92",
+  "short_account_ids": [
+   "6af8e513d185a8df1464578f",
+   "6af8e58de39d7f4bffa83578",
+   "6af8e6b029e54cb125a68757"
+  ],
+  "youtube_account_id": "6af8e6b029e54cb125a68757",
+  "instagram_account_id": "6af8e513d185a8df1464578f",
+  "tiktok_account_id": "6af8e58de39d7f4bffa83578"
+ },
+ "manual_long": {
+  "mishary:2": "Al-Baqarah (2 h) is too large for automatic hosting (>100 MB); make/upload manually if wanted."
+ },
+ "slots_utc_trial": [
+  "13:00",
+  "19:00"
+ ],
+ "slots_utc": [
+  "13:00",
+  "19:00"
+ ],
+ "schedule_ahead_days": 7,
+ "trial_until": "2026-11-28",
+ "youtube_long_ok": false,
+ "youtube_long_note": "27 Nov 2026 (owner): NO long / 16:9 videos at all for now.",
+ "post_days": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "post_days_note": "Buffer: twice a day, every day (owner, 9 Dec 2026).",
+ "disabled_reciters": [
+  "husary",
+  "minshawi",
+  "shatri",
+  "shuraim",
+  "sudais"
+ ],
+ "disabled_reciters_note": "27 Nov 2026 (owner): every Quran.com reciter got blocked too. Back to Mishary and Abdul Basit only, Shorts only, until a reliable unclaimed reciter is found.",
+ "long_short_min_seconds": 61,
+ "long_short_max_seconds": 100,
+ "short_mix_note": "Half of the Shorts are 61 s+ (alternating), for TikTok monetisation (owner, 20 Nov 2026).",
+ "publer_max_scheduled": 14,
+ "force_short_mode": 30,
+ "youtube_max_seconds": 40,
+ "short_rules_note": "27 Nov 2026 (owner): only ~30 s Shorts (mostly under a minute). Any Short longer than 40 s is NOT posted to YouTube (Instagram + TikTok only). Never repeat verses that were already posted.",
+ "buffer": {
+  "youtube_channel_id": "FILL_IN",
+  "instagram_channel_id": "FILL_IN",
+  "tiktok_channel_id": "FILL_IN",
+  "note": "Map plan.json publer_account_ids: 6af8e513d185a8df1464578f=Instagram, 6af8e58de39d7f4bffa83578=TikTok, 6af8e6b029e54cb125a68757=YouTube. No API keys in this file."
+ },
+ "first_buffer_day": "2026-12-15"
+}
