@@ -392,6 +392,15 @@
    "time_utc": "21:25",
    "ref": "publer job 6b19c7342bd5745e48bf00aa (media 6b19c72ce3dd752aafac1e3e; IG+TikTok+YT)",
    "scheduled_at": "2026-12-16T16:00:00Z"
+  },
+  {
+   "unit": "short:mishary:56:20-23",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-10",
+   "time_utc": "18:23",
+   "ref": "job:6b1aee02fe0c90e8f84e4539",
+   "scheduled_at": "2026-12-17T16:00:00Z"
   }
  ],
  "failures": [
