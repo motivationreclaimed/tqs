@@ -28,8 +28,10 @@ Prepared 9 Dec 2026.
 | `original_uploads/` | Everything the owner uploaded in the old chat, untouched: background videos, MP3s, fonts, text files, notes, images |
 | `PROJECT_NOTES.md` | The original running notes from the first days (13-15 Nov) |
 
-The GitHub repository `github.com/motivationreclaimed/tqs` (public) has the same code and the posting log.
-The new account can keep using it, or use a new repo made from `tqs/`. **It is public: never put a password,
+The old GitHub repository `github.com/motivationreclaimed/tqs` (public) has the same project. The new account uses a
+DIFFERENT GitHub account: copy the project into a new public repo `tqs` there and work only from that. The engine
+takes the repo owner from `git remote origin` (or config `github_repo`), so video links become
+`https://<new-user>.github.io/tqs/<file>.mp4` automatically once GitHub Pages is on (branch `gh-pages`). **It is public: never put a password,
 API key or token in it.**
 
 ---
@@ -120,7 +122,7 @@ API key or token in it.**
    length, verse order. Fails = skip, next unit.
 4. `run.py sheet` makes `/tmp/tqs_out/sheet.png` (2 frames per video) for the visual check.
 5. Videos are hosted on GitHub Pages: `publish_batch` force-pushes them to the `gh-pages` branch and returns
-   `https://motivationreclaimed.github.io/tqs/<file>.mp4` (waits 90 s for Pages). Buffer takes the video from that URL.
+   `https://<owner>.github.io/tqs/<file>.mp4` of the repo it runs in (waits 90 s for Pages). Buffer takes the video from that URL.
 6. Post, then `python3 run.py posted "<unit>" "<buffer post id>" --at "<ISO time>"`, commit and push the log.
 
 Requirements: Python 3 with numpy, ffmpeg built with libass (and libsvtav1 only for long videos), git.

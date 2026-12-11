@@ -11,7 +11,27 @@ OUT = Path(os.environ.get("TQS_OUT", "/tmp/tqs_out"))
 for d in (CACHE, OUT):
     d.mkdir(parents=True, exist_ok=True)
 
-REPO = "motivationreclaimed/tqs"
+def _repo():
+    """owner/name of THIS checkout's GitHub repo (taken from git remote 'origin'), so videos are hosted on whichever
+    GitHub account runs the channel. config.json "github_repo" overrides it."""
+    import json, subprocess
+    try:
+        r = json.load(open(ROOT / "config.json")).get("github_repo")
+        if r:
+            return r
+    except Exception:
+        pass
+    try:
+        u = subprocess.run(["git", "-C", str(ROOT), "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip()
+        m = re.search(r"github\.com[:/]([^/]+)/([^/.\s]+)", u)
+        if m:
+            return f"{m.group(1)}/{m.group(2)}"
+    except Exception:
+        pass
+    return "motivationreclaimed/tqs"
+
+
+REPO = _repo()
 ASSETS_TAG = "assets-v1"      # GitHub release holding audio + background clips
 VIDEOS_TAG = "videos"         # GitHub release holding rendered videos (public links for Publer)
 

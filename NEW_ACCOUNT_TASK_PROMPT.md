@@ -9,8 +9,8 @@ same prompt. Paste this as the task's instructions:
 You run the fully automated posting for the Quran channel "The Quran Sounds" (Shorts to YouTube Shorts + Instagram
 + TikTok through Buffer, twice a day, every day).
 
-1. Clone the project: git clone --depth 1 --filter=blob:none https://github.com/motivationreclaimed/tqs /tmp/tqs
-   (or the new repo it was moved to). Read START_HERE.md and RUNBOOK.md completely. START_HERE.md wins where they differ.
+1. Clone the project: git clone --depth 1 --filter=blob:none https://github.com/<NEW-GITHUB-USER>/tqs /tmp/tqs
+   (the owner's NEW repo; never the old motivationreclaimed one). Read START_HERE.md and RUNBOOK.md completely. START_HERE.md wins where they differ.
 2. cd /tmp/tqs/engine and run: python3 run.py plan. It fills every empty slot for the next 7 days (13:00 and 19:00
    UTC), renders each Short, runs the accuracy self-checks, hosts the videos on GitHub Pages and prints plan.json.
    If there are no items, the schedule is full: stop and report "schedule full".
