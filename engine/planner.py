@@ -133,7 +133,7 @@ LONG_PLAN = [  # weekly long videos (~10 min), one category each, in order
     ("Duas Before Sleeping", "Sleep & Night", lambda e: e["name"] in ("Dua Before Sleeping", "Dua When Waking at Night", "Dua for Fear and Loneliness at Night")),
     ("Dhikr After Salah", "After Salah", lambda e: e["cat"] == "After Salah" or e["name"] == "Dua Before Salam"),
     ("Morning & Evening Adhkar (Part 1)", "Morning & Evening", lambda e: e["cat"] == "Morning & Evening" and e["n"] <= 84),  # all morning/evening adhkar, incl. named ones (Ayat al-Kursi, Sayyid al-Istighfar...)
-    ("Morning & Evening Adhkar (Part 2)", "Morning & Evening", lambda e: e["cat"] == "Morning & Evening" and e["n"] >= 85),
+    # Part 2 (dua 85 to 98) is only about 4 minutes, under the 5-minute rule for 16:9, so it is not a long video
     ("Duas for Anxiety, Worry and Hardship", "Worry, Hardship & Guidance", lambda e: e["cat"] == "Worry, Hardship & Guidance"),
     ("Duas for Protection", "Protection", lambda e: e["cat"] == "Protection"),
     ("Duas of Salah", "Duas in Salah", lambda e: e["cat"] == "Duas in Salah" and e["name"] != "Dua Before Salam"),
